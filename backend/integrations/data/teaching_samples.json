@@ -1,0 +1,76 @@
+{
+  "version": "teaching-mock-v1",
+  "note": "教学模拟样张登记表：全部字段虚构，仅用于课堂演示的内容校验；不接真实证件、OCR 或核验服务；OCR 成功 ≠ 身份真实。",
+  "samples": [
+    {
+      "sample_id": "SAMPLE-ID-FRONT-01",
+      "file": "id_front_01.png",
+      "sha256": "20d22551d82941a674da50ccbf5103e1ce14ac0988c33fd53fe24e289ea93601",
+      "doc_type": "ID_FRONT",
+      "teaching_mock": true,
+      "label": "教学模拟 · 身份证正面（正常）",
+      "fields": {
+        "doc_name_mode": "FROM_APPLICATION",
+        "doc_name_override": null,
+        "id_number_masked": "110101********1234",
+        "doc_expired": false
+      }
+    },
+    {
+      "sample_id": "SAMPLE-ID-BACK-01",
+      "file": "id_back_01.png",
+      "sha256": "6419ae6cca05385025490319f32db178149784c1c1e0b47187a56ab3ad77cc28",
+      "doc_type": "ID_BACK",
+      "teaching_mock": true,
+      "label": "教学模拟 · 身份证反面（正常）",
+      "fields": {
+        "doc_name_mode": "FROM_APPLICATION",
+        "doc_name_override": null,
+        "id_number_masked": "110101********1234",
+        "doc_expired": false
+      }
+    },
+    {
+      "sample_id": "SAMPLE-ADDRESS-01",
+      "file": "address_proof_01.png",
+      "sha256": "66cdb2e697216b3b97b5cfd1ac0297aec82e18e4593a681d0acd99310af5c4ad",
+      "doc_type": "ADDRESS_PROOF",
+      "teaching_mock": true,
+      "label": "教学模拟 · 地址证明（正常）",
+      "fields": {
+        "doc_name_mode": "FROM_APPLICATION",
+        "doc_name_override": null,
+        "id_number_masked": "110101********5678",
+        "doc_expired": false
+      }
+    },
+    {
+      "sample_id": "SAMPLE-ID-FRONT-EXPIRED",
+      "file": "id_front_expired.png",
+      "sha256": "36757bf8c3e7569b0c0ff9315fe407509644eacdae0ccf086eb0f10a2fd6040c",
+      "doc_type": "ID_FRONT",
+      "teaching_mock": true,
+      "label": "教学模拟 · 身份证正面（证件过期）",
+      "fields": {
+        "doc_name_mode": "FROM_APPLICATION",
+        "doc_name_override": null,
+        "id_number_masked": "110101********9012",
+        "doc_expired": true
+      }
+    },
+    {
+      "sample_id": "SAMPLE-ID-FRONT-NAME-MISMATCH",
+      "file": "id_front_name_mismatch.png",
+      "sha256": "824f9f079f0c3895ed3c1c5faa9890436db9779908c1ea45e8f168166413ad4d",
+      "doc_type": "ID_FRONT",
+      "teaching_mock": true,
+      "label": "教学模拟 · 身份证正面（姓名不一致）",
+      "fields": {
+        "doc_name_mode": "OVERRIDE",
+        "doc_name_override": "陈演示（虚构）",
+        "id_number_masked": "110101********3456",
+        "doc_expired": false
+      }
+    }
+  ]
+}

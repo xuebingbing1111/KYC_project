@@ -1,0 +1,54 @@
+/*
+tokens.css
+设计变量：颜色、圆角、间距、阴影、动画时长。
+
+升级说明（炫酷化改造）：
+- 主色从单一蓝升级为「深空蓝 → 科技青」双色渐变（fintech 风格），
+  通过覆盖 Element Plus 的 --el-color-primary 系列变量，让全站
+  按钮/表格/分页/菜单自动换肤，不用逐组件改；
+- 风险语义色保持「中国习惯」不动：红=高风险/失败，绿=通过/成功
+  （与 A 股涨跌色一致），炫酷化只动装饰色、不动语义色；
+- 新增阴影/辉光令牌与动画时长令牌，供布局与登录页统一引用。
+*/
+:root {
+  /* ---- 基础表面 ---- */
+  --kyc-bg: #f2f5fb;
+  --kyc-surface: #ffffff;
+  --kyc-border: #e4e7ed;
+  --kyc-text: #303133;
+  --kyc-text-secondary: #606266;
+  --kyc-text-muted: #909399;
+
+  /* ---- 品牌双色（渐变两端点）与主色 ---- */
+  --kyc-brand: #2563eb;          /* 深空蓝：Element Plus 主色接管 */
+  --kyc-brand-2: #06b6d4;        /* 科技青：渐变收尾色 */
+  --kyc-brand-grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+
+  /* ---- 语义色（红涨绿跌，禁止改动语义） ---- */
+  --kyc-success: #16a34a;
+  --kyc-warning: #d97706;
+  --kyc-danger: #dc2626;
+
+  /* ---- 圆角与间距 ---- */
+  --kyc-radius: 10px;
+  --kyc-gap: 16px;
+
+  /* ---- 阴影：卡片静态 / 悬浮 / 侧栏辉光 ---- */
+  --kyc-shadow: 0 1px 3px rgba(15, 35, 92, 0.06), 0 4px 14px rgba(15, 35, 92, 0.05);
+  --kyc-shadow-hover: 0 6px 16px rgba(15, 35, 92, 0.10), 0 14px 34px rgba(15, 35, 92, 0.10);
+  --kyc-glow: 0 0 0 1px rgba(6, 182, 212, 0.25), 0 4px 18px rgba(37, 99, 235, 0.30);
+
+  /* ---- 动画时长（快慢两档，全站统一节奏） ---- */
+  --kyc-dur-fast: 0.18s;
+  --kyc-dur: 0.32s;
+
+  /* ===== Element Plus 主题接管：只换主色，语义色仍走 ep 内置 ===== */
+  --el-color-primary: var(--kyc-brand);
+  --el-color-primary-light-3: #5b83ef;
+  --el-color-primary-light-5: #8aa7f3;
+  --el-color-primary-light-7: #c3d0f8;
+  --el-color-primary-light-8: #dbe3fa;
+  --el-color-primary-light-9: #edf1fc;
+  --el-color-primary-dark-2: #1d4fba;
+  --el-border-radius-base: 8px;
+}

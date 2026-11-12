@@ -1,0 +1,231 @@
+/*
+layout.css
+全局排版与页面骨架样式。
+
+约定：
+- 页面内容统一用 `.page` 包裹，内部卡片用 `.panel`；
+- 所有页面必须有标题与一句说明（教学演示时需要「一眼看懂这页在证明什么」）；
+- 表格/卡片间距统一走 --kyc-gap，不逐页写死像素。
+
+炫酷化改造新增：
+- `.page` 背景改为极淡的品牌渐变网格（浅色主题下保持可读性优先）；
+- `.panel` 悬浮上浮 + 顶部发丝渐变描边 + 层级阴影；
+- `.page-head h2` 带渐变竖条与渐变文字强调；
+- `.stat-value` 数字渐变描金效果（统计看板用）；
+- 路由切换动画 keyframes（配 AppLayout 里的 <Transition>）；
+- 自定义细滚动条（深色轨道 + 圆角滑块）。
+*/
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* 极淡的蓝青双色径向网格：一眼有「金融终端」气质，但对比度足够阅读 */
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(6, 182, 212, 0.07), transparent 60%),
+    radial-gradient(900px 420px at -10% 30%, rgba(37, 99, 235, 0.07), transparent 55%),
+    var(--kyc-bg);
+  color: var(--kyc-text);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- 页面骨架 ---------- */
+
+.page {
+  padding: 20px 24px 32px;
+  /* 内容区进入动画：轻微上浮淡入，配合 AppLayout 的路由过渡 */
+  animation: page-in var(--kyc-dur) ease-out;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--kyc-gap);
+  margin-bottom: var(--kyc-gap);
+}
+
+.page-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* 标题前的渐变竖条：低成本提升「设计感」，不占文档流额外空间 */
+.page-head h2::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--kyc-brand-grad);
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.45);
+}
+
+.page-head .hint {
+  margin: 0;
+  color: var(--kyc-text-muted);
+  font-size: 13px;
+}
+
+/* ---------- 卡片 ---------- */
+
+.panel {
+  position: relative;
+  background: var(--kyc-surface);
+  border: 1px solid var(--kyc-border);
+  border-radius: var(--kyc-radius);
+  padding: 16px 18px;
+  margin-bottom: var(--kyc-gap);
+  box-shadow: var(--kyc-shadow);
+  transition: box-shadow var(--kyc-dur-fast) ease, transform var(--kyc-dur-fast) ease;
+}
+
+/* 顶部发丝渐变线：伪元素不参与布局，纯装饰 */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  border-radius: var(--kyc-radius) var(--kyc-radius) 0 0;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.55), rgba(6, 182, 212, 0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--kyc-dur-fast) ease;
+  pointer-events: none;
+}
+
+/* 悬浮上浮 + 描边显影：鼠标扫过整页时有「呼吸感」 */
+.panel:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--kyc-shadow-hover);
+}
+
+.panel:hover::before {
+  opacity: 1;
+}
+
+.panel-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------- 通用排版工具类（保持原有 API 不变） ---------- */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--kyc-gap);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--kyc-gap);
+}
+
+.muted {
+  color: var(--kyc-text-muted);
+}
+
+.mono {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+}
+
+.mt-8 {
+  margin-top: 8px;
+}
+
+.mt-16 {
+  margin-top: var(--kyc-gap);
+}
+
+/* ---------- 统计数字 ---------- */
+
+.stat-value {
+  /* 渐变文字：老浏览器兜底为普通主色 */
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  background: var(--kyc-brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+  color: var(--kyc-text-muted);
+  font-size: 13px;
+}
+
+/* ---------- 路由切换动画（AppLayout 的 <Transition name="page-fade"> 消费） ---------- */
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-fade-enter-active {
+  transition: opacity var(--kyc-dur) ease, transform var(--kyc-dur) ease;
+}
+
+.page-fade-leave-active {
+  /* 离场更快，避免新旧页面同时占屏产生闪动 */
+  transition: opacity calc(var(--kyc-dur) / 2) ease;
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+}
+
+/* ---------- 自定义滚动条（深色滑块 + 品牌色 hover） ---------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c3cad8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kyc-brand-light, #8aa7f3);
+}

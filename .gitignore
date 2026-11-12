@@ -1,0 +1,54 @@
+# GitHub 副本专用忽略规则（只上传源码与必要素材，不含任何数据 / 密钥 / 运行时产物）
+
+# ── 环境变量与密钥：严禁入库 ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── 数据库与工作流检查点：业务数据与快照均不入库 ──
+# MySQL 业务库没有「文件」，结构见 database/schema.sql，演示数据由 seed.py 重建。
+# SQLite Checkpointer 是运行时产物，程序启动时自动创建。
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+test_kyc.db
+workflow_checkpoint.db
+
+# ── 运行时上传件与报告 ──
+# 上传件可能落在 storage 根目录，也可能落在两个子目录；只放行 .gitkeep 占位符，
+# 其余一律忽略（用户明确要求业务数据不入库）。前导 / 把规则锚定到仓库根。
+/storage/*
+!/storage/documents/
+!/storage/reports/
+/storage/documents/*
+/storage/reports/*
+!/storage/documents/.gitkeep
+!/storage/reports/.gitkeep
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── 前端 ──
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+# src/components.d.ts 随仓库提交：vue-tsc 依赖它识别按需解析的 el-xxx 组件
+
+# ── 编辑器与系统 ──
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

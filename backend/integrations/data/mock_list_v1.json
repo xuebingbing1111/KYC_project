@@ -1,0 +1,24 @@
+{
+  "version": "mock-list-v1.0",
+  "disclaimer": "教学模拟名单，全部人物为虚构，不代表任何真实名单或监管数据",
+  "candidates": [
+    {
+      "candidate_ref": "FICTION-001",
+      "candidate_name": "虚构测试人物A",
+      "alias": "虚构别名A",
+      "reason": "姓名部分相似"
+    },
+    {
+      "candidate_ref": "FICTION-002",
+      "candidate_name": "虚构测试人物B",
+      "alias": "虚构别名B",
+      "reason": "候选对照"
+    },
+    {
+      "candidate_ref": "FICTION-003",
+      "candidate_name": "虚构测试人物C",
+      "alias": "虚构别名C",
+      "reason": "多候选场景"
+    }
+  ]
+}

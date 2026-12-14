@@ -82,7 +82,13 @@ async function main() {
   const reviewer = await login('reviewer_demo')
   const admin = await login('admin_demo')
 
-  // 1) 登录页（无登录态）
+  // 1) 公开产品门户 + 登录页（无登录态）
+  // M12 新增 /portal：未登录先看到的能力介绍页，不展示业务数据。
+  await page.goto(`${BASE}/portal`, { waitUntil: 'networkidle2' })
+  await new Promise((resolve) => setTimeout(resolve, 1200))
+  await page.screenshot({ path: path.join(OUT_DIR, '00-portal.png'), fullPage: true })
+  console.log('captured 00-portal.png')
+
   await page.goto(`${BASE}/login`, { waitUntil: 'networkidle2' })
   await new Promise((resolve) => setTimeout(resolve, 800))
   await page.screenshot({ path: path.join(OUT_DIR, '01-login.png'), fullPage: false })
@@ -121,6 +127,10 @@ async function main() {
   await shot(page, '/audit-logs', '11-admin-audit.png')
   await shot(page, '/users', '12-admin-users.png')
   await shot(page, '/baseline', '13-baseline.png')
+
+  // 5) M12 新增：个人中心 /me（用客户身份，展示头像与本人申请概览）
+  await applySession(page, customer)
+  await shot(page, '/me', '14-profile.png')
 
   await browser.close()
 }

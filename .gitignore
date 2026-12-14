@@ -52,3 +52,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# ── 截图与本地依赖（README 演示截图流程产生，不入库）──
+.pylibs/

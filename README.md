@@ -1,6 +1,8 @@
 # 基于 LangGraph 的金融 KYC 智能开户与合规审核系统
 
-![Python 3.13](https://img.shields.io/badge/Python-3.13-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-0.162-green) ![Vue 3](https://img.shields.io/badge/Vue-3-brightgreen) ![LangGraph](https://img.shields.io/badge/LangGraph-1.2-purple) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-blue)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-0.162-green)](https://fastapi.tiangolo.com/) [![Vue 3](https://img.shields.io/badge/Vue-3-brightgreen)](https://vuejs.org/) [![LangGraph](https://img.shields.io/badge/LangGraph-1.2-purple)](https://github.com/langchain-ai/langgraph) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+
+> **语言 / Language**：[中文](README.md) · [English](README.en.md)
 
 教学实训项目：客户提交开户申请与资料，系统执行身份核验、名单筛查、画像异常与风险评估，
 需要人工判断的申请进入**两级审批**（KYC 审核员 → 合规主管，基于 LangGraph 的
@@ -10,6 +12,50 @@
 > **⚠️ 教学模拟声明**：本项目全部使用虚构客户、模拟证件、虚构名单与模拟核验 / 开户服务。
 > 风险阈值与名单仅用于教学演示，不代表任何金融机构的实际规则，
 > **不得用于真实客户准入决策**，也请勿接入任何真实证件、真实核验或真实开户服务。
+
+---
+
+## 🎬 演示截图
+
+以下截图来自**本地实际运行**（虚构演示数据，无真实个人信息），由 [`frontend/scripts/capture_screenshots.mjs`](frontend/scripts/capture_screenshots.mjs) 自动生成，数据均来自真实后端接口而非 mock。按角色与业务流程分组：
+
+### 公开门户与登录
+
+| 产品门户（未登录） | 登录页 |
+|:---:|:---:|
+| <img src="docs/screenshots/00-portal.png" alt="产品门户" width="420"> | <img src="docs/screenshots/01-login.png" alt="登录页" width="420"> |
+
+### 客户端：申请 → 资料 → 进度 → 结果
+
+| 申请列表 | 新建申请 |
+|:---:|:---:|
+| <img src="docs/screenshots/02-customer-list.png" alt="申请列表" width="420"> | <img src="docs/screenshots/03-customer-form.png" alt="新建申请" width="420"> |
+
+| 资料上传 | 办理进度 | 审核结果 |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/04-customer-documents.png" alt="资料上传" width="300"> | <img src="docs/screenshots/05-customer-progress.png" alt="办理进度" width="300"> | <img src="docs/screenshots/06-customer-result.png" alt="审核结果" width="300"> |
+
+### 审核端：待办 → 工作台 → 历史
+
+| 审核待办队列 | 审核工作台 | 审核历史 |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/07-review-queue.png" alt="审核待办" width="300"> | <img src="docs/screenshots/08-review-workbench.png" alt="审核工作台" width="300"> | <img src="docs/screenshots/09-review-history.png" alt="审核历史" width="300"> |
+
+### 管理端：统计 → 审计 → 用户 → 基线
+
+| 统计面板 | 审计日志 |
+|:---:|:---:|
+| <img src="docs/screenshots/10-admin-statistics.png" alt="统计面板" width="420"> | <img src="docs/screenshots/11-admin-audit.png" alt="审计日志" width="420"> |
+
+| 用户与角色 | 状态模型与基线说明 |
+|:---:|:---:|
+| <img src="docs/screenshots/12-admin-users.png" alt="用户与角色" width="420"> | <img src="docs/screenshots/13-baseline.png" alt="基线说明" width="420"> |
+
+### 个人中心（M12 新增）
+
+| 个人信息 / 头像 |
+|:---:|
+| <img src="docs/screenshots/14-profile.png" alt="个人中心" width="680"> |
 
 ---
 
@@ -29,22 +75,25 @@ kyc_project_github/
 │   │   └── data/               # 5 张虚构证件样张 PNG + 登记表（教学模拟）
 │   ├── database/               # init_db（幂等建表）/ seed（虚构演示数据）
 │   ├── scripts/                # CLI：工作流 / 检查点 / 对账 / 重新生成样张
-│   ├── tests/                  # pytest 236 条
+│   ├── tests/                  # pytest 252 条
 │   └── utils/                  # JWT+bcrypt / 容错重试 / 日志脱敏
 ├── frontend/                   # Vue 3 + TypeScript 前端（已扁平化，无中间层）
 │   ├── src/{api,views,components,router,stores,constants,styles}
+│   │   # M12 新增：Portal.vue / Profile.vue / UserAvatar.vue / api/me.ts
 │   ├── public/teaching-samples/  # 资料上传页可下载的 5 张教学样张
 │   ├── package.json / package-lock.json
 │   └── scripts/                # 可选：13 页截图脚本
 ├── database/
 │   ├── schema.sql              # MySQL 8.x：14 张表 DDL（无业务数据）
 │   └── README.md               # 双存储说明与初始化方式
-├── docs/DESIGN.md              # 开发设计文档（V1.0.7，规格基线）
+├── docs/DESIGN.md              # 开发设计文档（V1.0.9，规格基线）
 ├── storage/{documents,reports}/# 运行时上传件目录（仅 .gitkeep，不入库）
 ├── .env.example                # 环境变量模板（占位值，无密钥）
 ├── .gitignore                  # 排除数据 / 密钥 / 运行时产物
 ├── LICENSE                     # MIT
-└── README.md                   # 本文件
+├── README.md / README.en.md    # 本文档（中文 / 英文）
+├── docs/screenshots/           # README 演示截图（15 张，真实运行）
+└── .capture_sessions.json      # 截图用登录态（临时文件，不提交）
 ```
 
 ---
@@ -119,6 +168,8 @@ npm run dev
 
 浏览器打开 **http://localhost:5173**（Vite 会把 `/api` 代理到后端 8000）。
 
+**未登录**会先看到公开产品门户 `/portal`（能力介绍 + 静态控制台预览，不展示业务数据）；右上角与页面中部都有登录入口。登录后访问根路径按角色自动跳各自工作台，右上角变成 hover 自动展开的用户下拉。
+
 ---
 
 ## 使用指南
@@ -134,6 +185,8 @@ npm run dev
 
 登录页可点 **「注册」** 创建自己的演示账号：只创建 `CUSTOMER` 角色、不采集真实身份信息，
 注册成功后自动登录。审核与管理角色请使用上方演示账号。
+
+**右上角用户中心**：鼠标悬停展开「个人信息 / 我的工作台 / 基线说明 / 退出登录」。个人信息页 `/me` 可查看本人申请概览；头像支持 8 个教学模拟预设，或**上传自定义图片**（仅 JPG/PNG、≤1MB；系统不做图片内容审核，请勿上传真实人脸照片或含个人敏感信息的图片），自定义优先、可移除回退。
 
 ### ⚠️ 上传资料必须使用教学模拟样张
 
@@ -164,8 +217,8 @@ npm run dev
 ### 测试
 
 ```bash
-python -m pytest backend/tests -q        # 后端 236 条
-cd frontend && npm run test:run          # 前端 15 条
+python -m pytest backend/tests -q        # 后端 252 条
+cd frontend && npm run test:run          # 前端 26 条
 cd frontend && npm run build             # 类型检查 + 生产构建
 ```
 
@@ -222,7 +275,7 @@ cd frontend && npm run build             # 类型检查 + 生产构建
 | 文档 | 内容 |
 |---|---|
 | [`README.md`](README.md) | 本文件：安装、启动、使用、安全约定 |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | 冻结规格 V1.0.7：状态编码、24 条接口、14 张表、23 条用例、设计决策 |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | 冻结规格 V1.0.9：状态编码、29 条接口、14 张表、23 条用例、设计决策 |
 | [`docs/workflow_design.md`](docs/workflow_design.md) | 工作流节点与容错设计（3 条测试用例读它做节点名一致性校验，故随仓库保留） |
 | [`docs/workflow_design.md`](docs/workflow_design.md) | 工作流节点与容错设计（3 条测试用例读它做节点名一致性校验，故随仓库保留） |
 | [`database/README.md`](database/README.md) | 双存储边界、建库方式、为什么没有单文件数据库 |
